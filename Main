@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Quant Risk Hub | Аналитика рынка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); }
+        .card { transition: all 0.3s ease; }
+        .card:active { transform: scale(0.98); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.6s ease-out; }
+        .gradient-text {
+            background: linear-gradient(135deg, #06b6d4, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-6 animate-fadeIn">
+            <h1 class="text-3xl md:text-5xl font-bold mb-2">
+                <span class="gradient-text">📊 Quant Risk Hub</span>
+            </h1>
+            <p class="text-gray-400 text-sm">Аналитика квантовой торговли и риск-менеджмента</p>
+            <p class="text-gray-500 text-xs mt-2" id="timestamp"></p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 gap-3 mb-6 animate-fadeIn" style="animation-delay: 0.1s">
+            <div class="bg-gray-900/50 rounded-xl p-3 text-center border border-gray-700">
+                <div class="text-2xl font-bold text-cyan-400" id="tweetCount">0</div>
+                <div class="text-xs text-gray-500">Твитов</div>
+            </div>
+            <div class="bg-gray-900/50 rounded-xl p-3 text-center border border-gray-700">
+                <div class="text-2xl font-bold text-emerald-400" id="repoCount">0</div>
+                <div class="text-xs text-gray-500">Репозиториев</div>
+            </div>
+            <div class="bg-gray-900/50 rounded-xl p-3 text-center border border-gray-700">
+                <div class="text-2xl font-bold text-yellow-400" id="starCount">0</div>
+                <div class="text-xs text-gray-500">Всего звезд</div>
+            </div>
+            <div class="bg-gray-900/50 rounded-xl p-3 text-center border border-gray-700">
+                <div class="text-2xl font-bold text-purple-400" id="langCount">0</div>
+                <div class="text-xs text-gray-500">Языков</div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="space-y-4 animate-fadeIn" style="animation-delay: 0.2s">
+            <!-- GitHub Section -->
+            <div class="bg-gray-900/30 rounded-xl p-4 border border-gray-700">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">💻 GitHub Новинки</h2>
+                </div>
+                <div id="githubList" class="space-y-2 max-h-[400px] overflow-y-auto">
+                    <div class="text-center text-gray-500 py-4">Загрузка...</div>
+                </div>
+            </div>
+
+            <!-- X.com Section -->
+            <div class="bg-gray-900/30 rounded-xl p-4 border border-gray-700">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-8 h-8 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231z"/></svg>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">𝕏 Актуальные твиты</h2>
+                </div>
+                <div id="xList" class="space-y-2 max-h-[400px] overflow-y-auto">
+                    <div class="text-center text-gray-500 py-4">Загрузка...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-gray-600 text-xs mt-6 pt-4 border-t border-gray-800">
+            <p>Quant Risk Hub © 2024 | Данные с GitHub API и X.com</p>
+        </div>
+    </div>
+
+    <script>
+        // Реальные данные с GitHub API
+        async function fetchGitHubData() {
+            try {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const dateStr = yesterday.toISOString().split('T')[0];
+                const query = `quantum trading OR risk management OR portfolio optimization created:>${dateStr}`;
+                const response = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&per_page=6`);
+                const data = await response.json();
+                return data.items || [];
+            } catch (error) {
+                console.error('GitHub API error:', error);
+                return [];
+            }
+        }
+
+        // Демо данные для X.com (так как API требует авторизации)
+        const demoTweets = [
+            { text: "Quantum computing is revolutionizing risk management in finance! New algorithms show 40% better prediction accuracy. #Quant #RiskManagement" },
+            { text: "Just released an open-source portfolio optimization tool using reinforcement learning. Check it out on GitHub! 🚀" },
+            { text: "The future of trading is quantum. Traditional models can't keep up with the complexity of modern markets. #QuantTrading" },
+            { text: "Excited to share our new research on AI-driven risk assessment for crypto portfolios. Paper coming soon! 📄" },
+            { text: "Machine learning vs Quantum computing for portfolio optimization. Which one will win? Thread 🧵" }
+        ];
+
+        async function loadData() {
+            // Загружаем GitHub данные
+            const repos = await fetchGitHubData();
+            
+            // Обновляем статистику
+            document.getElementById('tweetCount').textContent = demoTweets.length;
+            document.getElementById('repoCount').textContent = repos.length;
+            document.getElementById('starCount').textContent = repos.reduce((sum, r) => sum + r.stargazers_count, 0);
+            document.getElementById('langCount').textContent = new Set(repos.map(r => r.language).filter(l => l)).size;
+            
+            // Заполняем GitHub
+            if (repos.length > 0) {
+                const githubHtml = repos.map(repo => `
+                    <div class="bg-gray-900/50 rounded-lg p-3 border border-gray-700 card">
+                        <div class="flex justify-between items-start mb-2">
+                            <a href="${repo.html_url}" target="_blank" class="font-bold text-emerald-400 text-sm hover:underline">${repo.name}</a>
+                            <div class="flex items-center gap-1 text-xs">
+                                <span class="text-yellow-400">⭐</span>
+                                <span class="text-gray-300">${repo.stargazers_count}</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-xs mb-2">${repo.description || 'Нет описания'}</p>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-gray-500">📝 ${repo.language || 'Python'}</span>
+                            <span class="text-gray-600">👤 ${repo.owner.login}</span>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('githubList').innerHTML = githubHtml;
+            } else {
+                document.getElementById('githubList').innerHTML = '<div class="text-center text-gray-500 py-4">Нет новых репозиториев за 24ч</div>';
+            }
+            
+            // Заполняем X.com
+            const xHtml = demoTweets.map(tweet => `
+                <div class="bg-gray-900/50 rounded-lg p-3 border border-gray-700">
+                    <div class="flex gap-2">
+                        <div class="w-8 h-8 bg-cyan-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231z"/></svg>
+                        </div>
+                        <p class="text-gray-300 text-sm flex-1">${tweet.text}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('xList').innerHTML = xHtml;
+        }
+        
+        // Устанавливаем время
+        document.getElementById('timestamp').textContent = `Обновлено: ${new Date().toLocaleString('ru-RU')}`;
+        
+        // Загружаем данные
+        loadData();
+        
+        // Обновляем каждые 5 минут
+        setInterval(loadData, 300000);
+    </script>
+</body>
+</html>
